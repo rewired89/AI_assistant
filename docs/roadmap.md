@@ -23,7 +23,7 @@ Status: buttons, screen, touch, sprites, sleep, speaker, mic, voice loop all ran
 3. **Host as a service.** `python -m tools.deploy service --config deploy/companion.yaml` writes a systemd unit that runs from the repo folder with the .venv python (the unit from `init` assumed an installed package). Installing it on the Minisforum is the owner's next test.
 4. **Reliability.** ES7210 mic sometimes starts quiet or NACKs (restart rather than retry), reconnect after Wi-Fi loss, watchdog.
 5. **Reply speed.** About 6 to 8 s now; target 3 s: speak the first sentence while the rest is written, smaller or quantized model, faster TTS.
-6. **Power.** No battery detected. Until verified, USB power only; never drive the battery gate (GPIO2) low.
+6. **Power.** A 200 mAh LiPo (602025) was found inside the case, unplugged, and its plug does not fit the board's MX1.25 BAT socket (see docs/hardware.md, Battery found). Needs a matching MX1.25 battery or adapter with VERIFIED polarity, then a bring-up test (charge flag, ADC, unplug USB, GPIO2 gate). Earlier note: Until verified, USB power only; never drive the battery gate (GPIO2) low.
 7. **Case/enclosure**, clinician review of psychology scripts, privacy review (her data lives on the owner's machine: consent and who can read it).
 
 ### Using her outside the house (idea, nothing built, all UNVERIFIED)

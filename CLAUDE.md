@@ -38,6 +38,7 @@ Last updated 2026-11-30 (end of a very long session). Everything below is what a
 3. **"Hey girl" wake phrase and tap-to-talk were flaky** (last logs: 'Bye, you baby girl.' ignored, partial phrases lost, taps sometimes missed). Fixes are in but unverified. `[wake-listening] '...' -> WAKE PHRASE/ignored` debug lines show what it heard.
 4. The ES7210 mic sometimes starts quiet or NACKs on boot (self-check restarts it); a quiet start can still slip through.
 5. Panel colour: teal renders wrong, greys washed (sprites look right).
+5b. **Battery (found 2026-12-22):** a 3.7 V 200 mAh LiPo (602025, protection board, red/black wires) sat inside the case unplugged; its plug is too big for the board's MX1.25 BAT socket. Polarity of the socket is NOT stated by Waveshare; never force the plug, never splice without a multimeter check. Details and the bring-up plan (including holding GPIO2 high) are in `docs/hardware.md` (Battery found). Ask him for a close-up photo of plug and socket beside a ruler if still unresolved.
 6. Where the host lives (see `docs/roadmap.md`): owner leans to HER MacBook Air M3 16 GB on her home Wi-Fi, her data on her machine, owner sends signed update packs she approves, NO remote access to her data. Outside the house: hotspot plus relay/tunnel ideas written in the roadmap, nothing built. A battery is not detected on the board. Decisions still open: always-on host at her home, router/relay.
 7. Clinician review: `docs/clinician-review/PACKET.html` is ready but nothing was sent to anyone.
 
